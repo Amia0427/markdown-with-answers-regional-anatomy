@@ -57,6 +57,8 @@ button span { font-size: 17px; line-height: 0; vertical-align: -1px; }
 .question-prompt ul, .answer-body ul { margin: 8px 0; padding-left: 24px; }
 .question-prompt .option-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px 18px; padding: 10px 14px 10px 32px; background: #f7faf9; border: 1px solid #e4ece9; border-radius: 5px; }
 .question-prompt .option-list li { padding: 2px 0; }
+.ask-assistant { margin-top: 12px; min-height: 32px; padding: 5px 10px; color: var(--accent-dark); background: #f4faf8; border-color: #b9ceca; font-size: 13px; }
+.ask-assistant:hover { background: var(--accent-soft); border-color: var(--accent); }
 .answer-details { margin-top: 16px; border-top: 1px solid #e6edeb; }
 .answer-details summary { display: flex; align-items: center; gap: 6px; padding: 12px 0 2px; color: var(--accent-dark); font-weight: 700; cursor: pointer; list-style: none; }
 .answer-details summary::-webkit-details-marker { display: none; }
@@ -72,6 +74,44 @@ button span { font-size: 17px; line-height: 0; vertical-align: -1px; }
 .question-image figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
 .source-note { color: var(--warning); background: var(--warning-soft); border-left: 3px solid #e3a27d; padding: 7px 10px; }
 .empty-state { margin: 28px 0; padding: 30px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 7px; }
+.assistant-dock { position: fixed; right: 22px; bottom: 22px; z-index: 10; }
+.assistant-launcher { min-height: 46px; padding: 8px 14px; color: #f5fbf8; background: var(--accent-dark); border: 1px solid var(--accent-dark); box-shadow: 0 8px 24px rgba(14, 81, 74, 0.24); }
+.assistant-launcher:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+.assistant-launcher-icon { margin-right: 5px; }
+.assistant-panel { width: min(390px, calc(100vw - 32px)); height: min(640px, calc(100vh - 44px)); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 14px 42px rgba(26, 48, 46, 0.2); }
+.assistant-panel[hidden] { display: none; }
+.assistant-header, .assistant-settings-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: var(--ink); color: #f5fbf8; }
+.assistant-header h2, .assistant-settings-heading h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+.assistant-eyebrow { margin: 0 0 3px; color: #a9d4c8; font-size: 11px; }
+.assistant-header-actions { display: flex; gap: 5px; }
+.icon-button { min-width: 32px; min-height: 32px; padding: 3px 8px; color: inherit; background: transparent; border-color: rgba(255, 255, 255, 0.45); font-size: 17px; }
+.icon-button:hover { color: #fff; background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+.assistant-status { padding: 8px 16px; color: var(--accent-dark); background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 12px; }
+.assistant-context { padding: 10px 16px; color: var(--muted); background: #f7faf9; border-bottom: 1px solid #e6edeb; font-size: 12px; line-height: 1.45; }
+.assistant-messages { flex: 1; overflow: auto; padding: 12px; background: #fbfdfc; }
+.assistant-empty { margin: 8px; color: var(--muted); font-size: 13px; }
+.assistant-message { max-width: 90%; margin: 0 0 10px; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; font-size: 13px; line-height: 1.55; }
+.assistant-message.user { margin-left: auto; color: #103d37; background: var(--accent-soft); }
+.assistant-message.assistant { margin-right: auto; color: var(--ink); background: #eef2f0; }
+.assistant-message.error { margin-right: auto; color: #843c1b; background: var(--warning-soft); }
+.assistant-quick-actions { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface); }
+.assistant-quick-actions button { flex: 1; min-height: 32px; padding: 4px 5px; font-size: 12px; }
+.assistant-form { display: grid; grid-template-columns: 1fr auto; gap: 7px; padding: 8px 12px 10px; border-top: 1px solid var(--line); background: var(--surface); }
+.assistant-form textarea { width: 100%; resize: vertical; min-height: 40px; max-height: 100px; padding: 7px 8px; border: 1px solid #c5d1ce; border-radius: 6px; outline: none; font-size: 13px; }
+.assistant-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.assistant-send { align-self: end; min-height: 40px; padding: 7px 10px; color: #fff; background: var(--accent-dark); border-color: var(--accent-dark); }
+.assistant-send:hover { background: var(--accent); border-color: var(--accent); }
+.assistant-send:disabled { cursor: wait; opacity: .6; }
+.assistant-privacy { margin: 0; padding: 0 12px 10px; color: var(--muted); background: var(--surface); font-size: 10px; line-height: 1.4; }
+.assistant-settings { width: min(460px, calc(100vw - 32px)); padding: 0; color: var(--ink); border: 0; border-radius: 8px; box-shadow: 0 14px 42px rgba(26, 48, 46, 0.24); }
+.assistant-settings::backdrop { background: rgba(15, 29, 29, 0.46); }
+.assistant-settings form { margin: 0; }
+.assistant-settings-note { margin: 0; padding: 14px 16px 4px; color: var(--muted); font-size: 12px; }
+.assistant-settings label { margin: 10px 16px 0; }
+.assistant-settings-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.primary-button { color: #fff; background: var(--accent-dark); border-color: var(--accent-dark); }
+.primary-button:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .site-footer { padding: 22px 16px 32px; color: var(--muted); text-align: center; font-size: 12px; }
 .no-script { width: min(1180px, calc(100% - 32px)); margin: 0 auto 24px; color: var(--warning); }
 @media (max-width: 720px) {
@@ -87,4 +127,7 @@ button span { font-size: 17px; line-height: 0; vertical-align: -1px; }
   .question-card h2 { font-size: 17px; }
   .question-prompt .option-list { display: block; padding-left: 28px; }
   .pending-note { align-items: flex-start; }
+  .assistant-dock { right: 12px; bottom: 12px; }
+  .assistant-panel { width: calc(100vw - 24px); height: min(620px, calc(100vh - 24px)); }
+  .assistant-launcher { min-height: 42px; padding: 7px 11px; }
 }

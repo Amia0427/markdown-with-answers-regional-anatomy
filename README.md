@@ -16,9 +16,11 @@
 
 仓库根目录的 [`site/`](site/) 是由审查版 Markdown 生成的静态网页题库。直接打开 [`site/index.html`](site/index.html) 即可离线使用，也可以访问已经部署的线上版本：
 
-**[打开 Cloudflare 网页版](https://regional-anatomy-reviewed-pages.markdown-with-answers.workers.dev/)**
+**[打开 Cloudflare 网页版](https://regional-anatomy-reviewed.markdown-with-answers.workers.dev/)**
 
 网页支持按试卷和题型筛选、搜索题干/选项/解析、批量展开或收起答案，以及查看原卷插图。03 卷 Q3、Q9 和 04 卷 Q25 继续显示“待补图”，没有根据相似图谱猜测答案。
+
+右下角的刷题小助手支持配置用户自己的完整 API URL、API Key、模型名和接口格式。配置只保存在当前浏览器 `localStorage`，本站不做代理；提问时只把当前题目和问题直接发送到用户填写的模型接口，接口需要允许当前网页的 CORS 请求。
 
 ## 缺图说明
 
@@ -32,3 +34,4 @@
 
 - **2026-12-24 09:30（北京时间）**：网页本地验收通过，包含 260 道题、260 个答案折叠块、54 处图片引用和 45 张图片资源；移动端 390×844 视口无横向溢出。
 - **2026-12-24 09:30（北京时间）**：已部署到 Cloudflare Pages，线上回查通过；部署版本为 `60dc2716-cf42-419b-a5a8-b5f31c47c7b4`。
+- **2026-12-25 00:46（北京时间）**：刷题小助手本地验收通过，最新 Cloudflare Workers 静态资源版本已用真实浏览器回查，包含 260 个题目、260 个“问助手”按钮和配置弹窗。
