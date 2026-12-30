@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> 本仓库的最终复习资料已整合迁移至统一仓库：**[Amia0427/medical-exam-review](https://github.com/Amia0427/medical-exam-review)**（对应目录：[$subpath](https://github.com/Amia0427/medical-exam-review/tree/main/regional-anatomy/question-bank)）。
+> 本仓库已归档为只读状态，仅作历史备份与原始素材留存。
+
+---
+
 # 局部解剖学题库
 
 这里整理了《局部解剖学（人体解剖学 B）》的历年练习题和在线测试，共 **11 套、260 题**，包括单选、多选和填空题。每题答案与解析默认折叠，适合先独立作答，再展开核对。
